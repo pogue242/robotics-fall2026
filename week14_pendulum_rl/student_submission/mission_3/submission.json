@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "mission": "mission_3",
+  "timestamp": "2026-12-20T02:58:53",
+  "student": {
+    "name": "",
+    "student_id": "",
+    "section": ""
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "animal_distance",
+    "pole_angle",
+    "pole_angular_velocity",
+    "cart_position"
+  ],
+  "actions": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + -100 x pole hit animal + 0.1 x distance to animal + -100 x cart hit animal",
+  "settings": {
+    "episodes": 120,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": true,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 166,
+    "mean_abs_cart_fraction": 0.3506
+  },
+  "explanations": {
+    "reward": "I kept the point per step, added 0.1 times the signed distance to the animal, and took off 100 points if either the cart or the pole hit it since I wanted it to balance without hitting the animal.",
+    "observation": "I kept the pole angle and angular velocity to help it balance and used the cart position and distance to the animal so it could tell where it was in relation to the animal.",
+    "action": "Holdover from Mission 1 and 2 success",
+    "policy_map": "I noticed it switched from coasting to pushing right as the pole tipped right faster, but the highest values were when the pole was slowly rotating left."
+  },
+  "activity_gifs": []
+}
